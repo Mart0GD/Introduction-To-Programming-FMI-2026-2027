@@ -24,15 +24,23 @@ int main(){
     *    Чете до \n или докато не изхрачи буфера! При срещане на \n остава в низа
     */
     
-    fgets(str, sizeof(str), stdin);
-    if(str == EOF){
-        /*
-            EOF -> имаме грешка при четене!
-            Има стойност -1 и означава, че нещо при четене се е объркало
-        */
+    char *res = fgets(str, sizeof(str), stdin);
+
+    /*
+    *    Отърваваме се новия ред накрая на низа!
+    */
+    
+    if(res != NULL)
+    {
+        char* tmp = res;
+        while(*tmp != '\0' && *tmp != '\n')
+        {
+            ++tmp;
+        }
         
-        return  1;    
+        *tmp = '\0';
     }
+    
 
     // Четем ръчно
     char* text = read_manually();
