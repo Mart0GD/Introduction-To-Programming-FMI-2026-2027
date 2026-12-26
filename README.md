@@ -14,6 +14,9 @@
 | **26.11.2026**| [Базови алгоритми над масиви](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week8)|
 | **03.12.2026**| [Двумерни масиви. Статични променливи.](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week9)|
 | **10.12.2026**| [Динамична памет. Заделяне на едномерни и двумерни масиви. Още за параметрите.](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week10)|
+| **17.12.2026**| [Символни низове. Стандартни функции за работа със символни низове.](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week10)|
+| **14.12.2026**| [Рекурсия. Рекурсивни алгоритми.](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week10)|
+| **21.12.2026**| [Указатели към функции. Преход от C към C++](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week10)|
 
 ## Допълнителни ресурси и задачи
 
