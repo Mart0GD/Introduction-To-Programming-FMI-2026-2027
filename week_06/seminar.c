@@ -204,6 +204,7 @@ int is_infix(int k, int n)
 {
     int tmp = k;
 
+    // n = 91111352, k = 911 
     while(n && k)
     {
         int d1 = k % 10;
