@@ -4,19 +4,19 @@
 
 | Дата       | Тема  |
 | ---      | --- |
-| **05.10.2026** | [Увод - бройни системи, представяне на целочислени типове, булева артиметика](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week1) |
-| **15.10.2026** | [Числа с плаваща запетая. Типове в C. Променливи и константи. Операции и изрази](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week2) |
-| **22.10.2026**| [Вход и изход. Побитови операции](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week3)|
-| **29.10.2026**| [Област на действие. Съставни оператори - if/else/switch](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week4)|
-| **05.11.2026**| [Циклично изпълнение. Видове циклични процеси.](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week5)|
-| **12.11.2026**| [Функции - декларация, дефиниця. Ход на програмата. Стекова рамка](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week6)|
-| **19.11.2026**| [Едномерни масиви. Масиви и функции. Указатели. Подаване по стойност/адрес](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week7)|
-| **26.11.2026**| [Базови алгоритми над масиви](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week8)|
-| **03.12.2026**| [Двумерни масиви. Статични променливи.](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week9)|
-| **10.12.2026**| [Динамична памет. Заделяне на едномерни и двумерни масиви. Още за параметрите.](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week10)|
-| **17.12.2026**| [Символни низове. Стандартни функции за работа със символни низове.](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week10)|
-| **14.12.2026**| [Рекурсия. Рекурсивни алгоритми.](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week10)|
-| **21.12.2026**| [Указатели към функции. Преход от C към C++](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week10)|
+| **05.10.2026** | [Увод - бройни системи, представяне на целочислени типове, булева артиметика](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week_01) |
+| **15.10.2026** | [Числа с плаваща запетая. Типове в C. Променливи и константи. Операции и изрази](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week_02) |
+| **22.10.2026**| [Вход и изход. Побитови операции](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week_03)|
+| **29.10.2026**| [Област на действие. Съставни оператори - if/else/switch](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week_04)|
+| **05.11.2026**| [Циклично изпълнение. Видове циклични процеси.](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week_05)|
+| **12.11.2026**| [Функции - декларация, дефиниця. Ход на програмата. Стекова рамка](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week_06)|
+| **19.11.2026**| [Едномерни масиви. Масиви и функции. Указатели. Подаване по стойност/адрес](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week_07)|
+| **26.11.2026**| [Базови алгоритми над масиви](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week_08)|
+| **03.12.2026**| [Двумерни масиви. Статични променливи.](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week_09)|
+| **10.12.2026**| [Динамична памет. Заделяне на едномерни и двумерни масиви. Още за параметрите.](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week_10)|
+| **17.12.2026**| [Символни низове. Стандартни функции за работа със символни низове.](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week_11)|
+| **14.12.2026**| [Рекурсия. Рекурсивни алгоритми.](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week_12)|
+| **21.12.2026**| [Указатели към функции. Преход от C към C++](https://github.com/Mart0GD/Introduction-To-Programming-FMI-2026-2027/tree/main/week_13)|
 
 ## Допълнителни ресурси и задачи
 
