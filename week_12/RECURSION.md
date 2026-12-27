@@ -1,4 +1,4 @@
-## Рекурсия - Преговор
+## Рекурсия
 
 ``"За да дефинираме понятието рекурсия, трябва да дефинираме понятието рекурсия!" - неизвестен автор``  
 
@@ -8,7 +8,7 @@
 
 1. Пряка рекурсия - такава, която извиква себе си.
 
-~~~.cpp
+~~~c
 void foo(...)
 {
     ...
@@ -18,7 +18,7 @@ void foo(...)
 
 2. Косвена рекурсия - f1 --> f2 --> f3 --> ... -> f1 (редица от функции)
 
-~~~.cpp
+~~~c
 void foo(...)
 {
     ...
@@ -59,7 +59,7 @@ $$
 
 ----
 
-~~~.cpp
+~~~c
 size_t fact_itt(size_t n)
 {
     size_t res = 1;
@@ -79,7 +79,7 @@ size_t fact_itt(size_t n)
 
 ----
 
-~~~.cpp
+~~~c
 size_t fact_rec(size_t n)
 {
     if(n == 0) return 1;
@@ -111,7 +111,7 @@ $$
   
 ----
   
-~~~.cpp
+~~~c
 size_t fib_rec(size_t n)
 {
     if(n == 0) return 0;
@@ -148,7 +148,7 @@ fib(1) fib(0)
   
 ----
   
-~~~.cpp
+~~~c
 size_t fib_itt(size_t n)
 {
     size_t f1 = 1, f2 = 0;
@@ -172,14 +172,14 @@ size_t fib_itt(size_t n)
   
 ----
   
-~~~.cpp
-size_t cache[100]{};        // size_t не може да побере повече от 100
+~~~c
+size_t cache[94];        // 64-битов size_t побира числата до n = 93 (глобалният масив е нулиран)
 size_t fib_memo(size_t n)
 {
     if(n == 0) return 0;
     if(n == 1) return 1;
 
-    // Проверка в изчислениете (никога няма да е нула, защото горе я улавяме)
+    // Проверка в изчислените (никога няма да е нула, защото горе я улавяме)
     size_t result = cache[n] == 0 
     ? fib_memo(n - 1) + fib_memo(n - 2)
     : cache[n];
@@ -216,7 +216,7 @@ rk–1 = qk+1.rk + rk+1, като rk+1 = 0
   
 ----
   
-~~~.cpp
+~~~c
 size_t gcd(size_t a, size_t b)
 {
     size_t swap;
@@ -237,7 +237,7 @@ size_t gcd(size_t a, size_t b)
   
 ----
   
-~~~.cpp
+~~~c
 size_t gcd_rec(size_t a, size_t b)
 {
     return b == 0 ? a : gcd_rec(b, a % b);
@@ -304,8 +304,8 @@ size_t gcd_rec(size_t a, size_t b)
   
 ----
   
-~~~.cpp
-void permute(int*& result, int*& used, int u_cnt, int n)
+~~~c
+void permute_rec(int* result, int* used, int u_cnt, int n)
 {
     if(u_cnt == n)
     {
@@ -319,31 +319,31 @@ void permute(int*& result, int*& used, int u_cnt, int n)
         if(used[i] == 0)
         {
             used[i] = 1;
-            result[u_cnt++] = i;
+            result[u_cnt] = i + 1;
 
-            permute(result, used, u_cnt, n);
+            permute_rec(result, used, u_cnt + 1, n);
 
             // Връщаме назад, като отмаркираме данните
             used[i] = 0;
-            u_cnt--;
-
         }
     }
-    
 }
 
 void permute(int n)
 {
-    int* res = new int[n];
-    int* used = new(std::nothrow) int[n];
-    if(!used)
+    int* res = calloc(n, sizeof(int));
+    int* used = calloc(n, sizeof(int));
+    if(!res || !used)
     {
-        delete[] res;
-        std::cerr << "Error: cannot allocate memory!";
+        free(res);
+        free(used);
+        fprintf(stderr, "Error: cannot allocate memory!\n");
         return;
     }
 
-    permute(res, used, 0, n);
+    permute_rec(res, used, 0, n);
+    free(res);
+    free(used);
 }
 ~~~
 
@@ -368,8 +368,9 @@ void permute(int n)
   
 ----
   
-~~~.cpp
-void permute_multiset(const int* set, int*& result, int*& used, int u_cnt, int size)
+~~~c
+// Еднаквите елементи в set трябва да са един до друг (например сортиран масив)
+void permute_multiset_rec(const int* set, int* result, int* used, int u_cnt, int size)
 {
     if(u_cnt == size)
     {
@@ -377,44 +378,44 @@ void permute_multiset(const int* set, int*& result, int*& used, int u_cnt, int s
         return;
     }
 
-    // Допълнители променливи, които следят кой е последния сменен елемент на това ниво от рекурсията
-    bool swapped = false;
+    // Допълнителни променливи, които следят кой е последният сменен елемент на това ниво от рекурсията
+    bool swapped = false;   // изисква <stdbool.h>
     int swapped_el = -1;
 
     for (int i = 0; i < size; i++)
     {
-        // Само ако не е използвано и елементите, които разменяме са различни 
+        // Само ако не е използвано и елементите, които разменяме, са различни
         if(used[i] == 0 && (!swapped || swapped_el != set[i]))
         {
             used[i] = 1;
-            result[u_cnt++] = set[i];
+            result[u_cnt] = set[i];
 
             swapped = true;
             swapped_el = set[i];
 
-            permute_multiset(set, result, used, u_cnt, size);
+            permute_multiset_rec(set, result, used, u_cnt + 1, size);
 
             // Връщаме назад, като отмаркираме данните
             used[i] = 0;
-            u_cnt--;
-
         }
     }
-    
 }
 
 void permute_multiset(const int* set, int size)
 {
-    int* res = new int[size];
-    int* used = new(std::nothrow) int[size];
-    if(!used)
+    int* res = calloc(size, sizeof(int));
+    int* used = calloc(size, sizeof(int));
+    if(!res || !used)
     {
-        delete[] res;
-        std::cerr << "Error: cannot allocate memory!";
+        free(res);
+        free(used);
+        fprintf(stderr, "Error: cannot allocate memory!\n");
         return;
     }
 
-    permute_multiset(set, res, used, 0, size);
+    permute_multiset_rec(set, res, used, 0, size);
+    free(res);
+    free(used);
 }
 ~~~
 
@@ -445,8 +446,8 @@ void permute_multiset(const int* set, int size)
   
 ----
   
-~~~.cpp
-void variate(const int* set, int*& res, int u_cnt, int n, int k)
+~~~c
+void variate_rec(const int* set, int* res, int u_cnt, int n, int k)
 {
     if(u_cnt >= k)
     {
@@ -457,15 +458,21 @@ void variate(const int* set, int*& res, int u_cnt, int n, int k)
     for (int i = 0; i < n; i++)
     {
         res[u_cnt] = set[i];
-        variate(set, res, u_cnt + 1, n, k);
+        variate_rec(set, res, u_cnt + 1, n, k);
     }
 }
 
 void variate(const int* set, int n, int k)
 {
-    int* res = new int[k]{};
+    int* res = calloc(k, sizeof(int));
+    if(!res)
+    {
+        fprintf(stderr, "Error: cannot allocate memory!\n");
+        return;
+    }
 
-    variate(set, res, 0, n, k);
+    variate_rec(set, res, 0, n, k);
+    free(res);
 }
 ~~~
 
@@ -491,8 +498,8 @@ void variate(const int* set, int n, int k)
   
 ----
 
-~~~.cpp
-void variate_unique(const int* set, int*& res, int*& used, int u_cnt, int n, int k)
+~~~c
+void variate_unique_rec(const int* set, int* res, int* used, int u_cnt, int n, int k)
 {
     if(u_cnt >= k)
     {
@@ -507,7 +514,7 @@ void variate_unique(const int* set, int*& res, int*& used, int u_cnt, int n, int
             used[i] = 1;
 
             res[u_cnt] = set[i];
-            variate_unique(set, res, used, u_cnt + 1, n, k);
+            variate_unique_rec(set, res, used, u_cnt + 1, n, k);
 
             used[i] = 0;
         }
@@ -518,21 +525,23 @@ void variate_unique(const int* set, int n, int k)
 {
     if(k > n)
     {
-        std::cerr << "Invalid data, k cannot be bigger than n!";
+        fprintf(stderr, "Invalid data, k cannot be bigger than n!\n");
         return;
     }
 
-    int* res = new int[k]{};
-    int* used = new(std::nothrow) int[k]{};
-    if(!used)
+    int* res = calloc(k, sizeof(int));
+    int* used = calloc(n, sizeof(int));     // n, а не k: индексира се по елементите на set
+    if(!res || !used)
     {
-        delete[] res;
-        std::cerr << "Error: cannot allocate memory!";
+        free(res);
+        free(used);
+        fprintf(stderr, "Error: cannot allocate memory!\n");
         return;
     }
 
-
-    variate_unique(set, res, used, 0, n, k);
+    variate_unique_rec(set, res, used, 0, n, k);
+    free(res);
+    free(used);
 }
 ~~~
 
@@ -558,8 +567,8 @@ void variate_unique(const int* set, int n, int k)
   
 ----
 
-~~~.cpp
-void comb(const int* set, int*& res, int after, int pos, int n, int k)
+~~~c
+void comb_rec(const int* set, int* res, int after, int pos, int n, int k)
 {
     if(pos == k)
     {
@@ -570,16 +579,21 @@ void comb(const int* set, int*& res, int after, int pos, int n, int k)
     for (int i = after; i < n; i++)
     {
         res[pos] = set[i];
-        comb(set, res, i, pos + 1, n , k);
+        comb_rec(set, res, i, pos + 1, n, k);
     }
 }
 
 void comb(const int* set, int n, int k)
 {
-    int* res = new int[k]{};
+    int* res = calloc(k, sizeof(int));
+    if(!res)
+    {
+        fprintf(stderr, "Error: cannot allocate memory!\n");
+        return;
+    }
 
-    comb(set, res, 0, 0, n, k);
-    delete[] res;
+    comb_rec(set, res, 0, 0, n, k);
+    free(res);
 }
 ~~~
 
@@ -597,8 +611,8 @@ void comb(const int* set, int n, int k)
   
 ----
 
-~~~.cpp
-void comb(const int* set, int*& res, int after, int pos, int n, int k)
+~~~c
+void comb_unique_rec(const int* set, int* res, int after, int pos, int n, int k)
 {
     if(pos == k)
     {
@@ -609,16 +623,21 @@ void comb(const int* set, int*& res, int after, int pos, int n, int k)
     for (int i = after; i < n; i++)
     {
         res[pos] = set[i];
-        comb(set, res, i + 1, pos + 1, n , k);
+        comb_unique_rec(set, res, i + 1, pos + 1, n, k);
     }
 }
 
-void comb(const int* set, int n, int k)
+void comb_unique(const int* set, int n, int k)
 {
-    int* res = new int[k]{};
+    int* res = calloc(k, sizeof(int));
+    if(!res)
+    {
+        fprintf(stderr, "Error: cannot allocate memory!\n");
+        return;
+    }
 
-    comb(set, res, 0, 0, n, k);
-    delete[] res;
+    comb_unique_rec(set, res, 0, 0, n, k);
+    free(res);
 }
 ~~~
 
@@ -647,18 +666,18 @@ n = 5
   
 ----
 
-~~~.cpp
+~~~c
 void print(const int* number, int size)
 {
     for (int i = 0; i < size; i++)
     {
-        std::cout << number[i];
-        if(i + 1 < size) std::cout << " + ";
+        printf("%d", number[i]);
+        if(i + 1 < size) printf(" + ");
     }
-    std::cout << '\n';
+    printf("\n");
 }
 
-void divide_number(int n, int* res, int pos)
+void divide_number_rec(int n, int* res, int pos)
 {
     if(n == 0)
     {
@@ -670,56 +689,23 @@ void divide_number(int n, int* res, int pos)
         {
             res[pos] = i;
 
-            if(pos == 0 || res[pos] <= res[pos - 1])  divide_number(n - i, res, pos + 1);
+            if(pos == 0 || res[pos] <= res[pos - 1])  divide_number_rec(n - i, res, pos + 1);
         }
     }
 }
 
 void divide_number(int n)
 {
-    int* res = new int[n];
+    int* res = calloc(n, sizeof(int));
+    if(!res)
+    {
+        fprintf(stderr, "Error: cannot allocate memory!\n");
+        return;
+    }
 
-    divide_number(n, res, 0);
-    delete[] res;
+    divide_number_rec(n, res, 0);
+    free(res);
 }
 ~~~
 
 </details>
-
-## Задачаи за Упражнение:
-
-**1. Разбиване на число на сума от дадени числа**
-
-Дадено е число **n** и масив от числа {m1, m2, ..., mk}. Напишете виски възможни разбивания на числото n, като сума на подадените числа.
-
-Пример:
-
-n = 20
-A = {2, 5, 10}
-
-Изход:
-  
-20 = 10 + 10  
-20 = 10 + 5 + 5  
-20 = 10 + 2 + 2 + 2 + 2 + 2  
-20 = 5 + 5 + 5 + 5  
-20 = 5 + 5 + 2 + 2 + 2 + 2 + 2  
-20 = 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2  
-
-**2. [Distribute Candies Among Children I](https://leetcode.com/problems/distribute-candies-among-children-i/description/?q=Distribute)**  
-
-**3. [Sum of All Subset XOR Totals](https://leetcode.com/problems/sum-of-all-subset-xor-totals/description/)** 
-
-**4. [The Number of Beautiful Subsets](https://leetcode.com/problems/the-number-of-beautiful-subsets/description/)**
-
-**\*5. [Permutations IV](https://leetcode.com/problems/permutations-iv/description/)**
-
-**\*6. Генериране на n-та лексикографска пермутация**
-
-Дадено ни е естествено число n, което символизира броят на числата, които има множеството на което ще генерираме пермутация. От нас се изисква при подадено k, да върнем к-тата лексикографска пермутация на множеството. Не генерирайте последователно вискчи пермутации!
-
-Пример:
-n = 3 // Следователно множеството ни е A = {1,2,3}  
-k = 2 // Исакме 2-рата лексикографска пермутация
-
-Изход: {1,3,2}
